@@ -63,14 +63,29 @@ Red means the program isn't running, or it can't reach the rail.
 4. **Still red after a minute?** Open `%LOCALAPPDATA%\SimShift\autoshift.log`.
    - `Not running as Administrator` or `Windows refused raw capture`: run `install_autostart.bat` again.
    - No log file at all: your antivirus may have removed the program. Add an exception for `C:\SimShift`, then run `install_autostart.bat` again.
+   - `No rail found on this network`: the program couldn't find the rail. Check that the rail is powered and on the same network as the PC (step 5). The program keeps looking and connects as soon as the rail shows up.
+   - `Found more than one rail`: see step 6.
+   - `Can't read simshift_config.json`: the file has a mistake. The message shows the line and an example of the correct format (see **The settings file** below).
 5. **Check your network.** Your PC and the rail must be on the same home network, not a guest WiFi or a VPN.
-6. **Using more than one SimShift rail on the same network?** Give each PC its own `simshift_config.json` with that rail's IP address (see below).
+6. **Using more than one SimShift rail on the same network?** The program won't guess which rail is yours. Give each PC its own `simshift_config.json` with that bay's rail IP address (see **The settings file** below). The log lists the rails it found.
 
 ## If the rail doesn't move
 - Check the rail shows **Online** and **Ready** in the dashboard.
 - Open `%LOCALAPPDATA%\SimShift\autoshift.log` and send it to support. The log lists the connections the program watches, and shows a line like `LH reported by ...` each time a player's handedness changes. If you never see that line when you switch players, the sim isn't sending its handedness to the program.
 - Using Infinite Tees or ShotForge? Make sure Rela is running and connected to the sim.
-- If your PC can't find the rail by name, create a file named `simshift_config.json` next to the program containing:
-  `{ "mode": "lan", "host": "THE_RAIL_IP_ADDRESS" }`
-- If your sim or Rela uses a different port, support can give you a line to add to the same file, for example:
-  `"extra_sources": [{ "name": "My Sim", "port": 1234 }]`
+- Using an older version? Version 1.0.3 and later find the rail on your network automatically. Download the latest from the Releases page.
+
+## The settings file (optional)
+Most setups don't need it: the program finds the rail on its own. Use it only to pin a rail's IP address (for example, more than one rail on the network) or when support gives you an extra setting.
+
+- Create a file named `simshift_config.json` in the same folder as `SimShiftAutoShift.exe` (for example `C:\SimShift`).
+- The whole file must be **one** `{ ... }` block. Put every setting inside that one block:
+  `{ "mode": "lan", "host": "192.168.1.50" }`
+- If your sim or Rela uses a different port, support can give you a setting to add **inside the same block**, for example:
+  `{ "mode": "lan", "host": "192.168.1.50", "extra_sources": [{ "name": "My Sim", "port": 1234 }] }`
+- To find the rail's IP address, look for **simshift** in your router's list of connected devices. Ask your router to always give the rail the same address (often called a DHCP reservation) so it doesn't change.
+- Restart Auto-Shift after changing the file (see **Stop or restart Auto-Shift**).
+
+## Which version do I have?
+- The first lines of `%LOCALAPPDATA%\SimShift\autoshift.log` show `SimShift AutoShift v1.0.3` (version 1.0.3 and later).
+- Or right-click `SimShiftAutoShift.exe` → **Properties** → **Details** → **Product version**.
