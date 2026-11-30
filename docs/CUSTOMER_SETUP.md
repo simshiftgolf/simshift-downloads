@@ -54,6 +54,55 @@ The dashboard's **Auto-shift program connected** light turns red about 10 second
 
 If you only want the rail to stop moving automatically, you don't need to stop the program: turn the **Auto-shift (GSPro)** switch **OFF** in the dashboard.
 
+## Updating AutoShift
+This takes about 5 minutes. These steps assume you installed AutoShift in `C:\SimShift`. If you used a different folder, use that folder instead wherever you see `C:\SimShift`.
+
+**Step 1: Download the new version**
+1. Go to **https://github.com/simshiftgolf/simshift-downloads/releases**
+2. Under the newest release at the top of the page, click **Assets** if the file list isn't showing.
+3. Click **SimShiftAutoShift.exe** to download it. If your browser asks whether to keep the file, choose **Keep**.
+4. Click **install_autostart.bat** to download it too, and choose **Keep** again if asked.
+5. Both files are now in your **Downloads** folder.
+
+**Step 2: Stop the program that is running now**
+Windows won't let you replace the program while it's running, so stop it first.
+1. Click the **Start** button (the Windows logo at the bottom of the screen).
+2. Type **PowerShell**.
+3. In the results, right-click **Windows PowerShell** and choose **Run as administrator**.
+4. Click **Yes** when Windows asks for permission. A blue or black window opens.
+5. Copy this line, paste it into that window (right-click pastes), and press **Enter**:
+   ```
+   taskkill /IM SimShiftAutoShift.exe /F /T
+   ```
+6. You should see a message that starts with **SUCCESS**. If it says the process was **not found**, that's fine: the program wasn't running.
+7. Leave the PowerShell window open. You'll use it again in Step 5.
+
+**Step 3: Replace the old files**
+1. Open **File Explorer** (the folder icon on the taskbar) and click **Downloads** on the left.
+2. Select both new files: click **SimShiftAutoShift.exe**, then hold **Ctrl** and click **install_autostart.bat**.
+3. Right-click one of the selected files and choose **Copy**.
+4. Click in the address bar at the top of File Explorer, type `C:\SimShift`, and press **Enter**.
+5. Right-click an empty area in the folder and choose **Paste**.
+6. When Windows says the files already exist, click **Replace the files in the destination**.
+7. Don't delete `simshift_config.json` if it's in this folder. It holds your settings.
+
+**Step 4: Start the new version**
+1. In the `C:\SimShift` folder, double-click **install_autostart.bat**.
+2. Click **Yes** when Windows asks for permission.
+   If a blue **Windows protected your PC** box appears, click **More info**, then **Run anyway**.
+3. A window says **SimShift AutoShift is running**. Press any key to close it.
+4. Within a few seconds, the dashboard's **Auto-shift program connected** light should turn green.
+
+**Step 5: Check that the new version is running**
+1. Go back to the PowerShell window from Step 2.
+2. Copy this line, paste it into the window, and press **Enter**:
+   ```
+   Select-String -Path "$env:LOCALAPPDATA\SimShift\autoshift.log" -Pattern "AutoShift v" | Select-Object -Last 1
+   ```
+3. The line at the end shows the version number, for example **SimShift AutoShift v1.0.3**. It should match the release you downloaded.
+4. If nothing appears, wait 10 seconds and try again. If it still shows nothing, see **If "Auto-shift program connected" is red** below.
+5. You can close PowerShell now.
+
 ## If "Auto-shift program connected" is red
 Red means the program isn't running, or it can't reach the rail.
 
